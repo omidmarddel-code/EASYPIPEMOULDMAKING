@@ -82,15 +82,11 @@
         position: relative;
       }
       .logo {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        background: var(--pri);
-        color: var(--pt);
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 18px;
+        width: 100px;
+        height: 100px;
+        display: block;
+        object-fit: contain;
+        border-radius: 8px;
       }
       h1 {
         font-size: 26px;
@@ -131,12 +127,118 @@
         display: flex;
         align-items: flex-start;
       }
+      #app.home #sb,
+      #app.home #ov,
+      #app.home .w {
+        display: none;
+      }
+      #home {
+        display: none;
+        width: 100%;
+        min-height: 100vh;
+        place-items: start center;
+        align-content: start;
+        padding: 32px 24px 24px;
+      }
+      #app.home #home {
+        display: grid;
+      }
+      #loginScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(10, 100, 214, 0.12), transparent 28%),
+          var(--bg);
+      }
+      #loginScreen[hidden] {
+        display: none;
+      }
+      .loginBox {
+        width: min(390px, 100%);
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 28px;
+        box-shadow: 0 18px 50px rgba(24, 34, 47, 0.12);
+        text-align: center;
+      }
+      .loginBox h1 {
+        font-size: 22px;
+        margin: 12px 0 4px;
+      }
+      .loginBox p {
+        color: var(--mut);
+        margin: 0 0 20px;
+      }
+      .loginBox form {
+        display: grid;
+        gap: 10px;
+      }
+      .loginBox input {
+        width: 100%;
+        height: 46px;
+        border: 1px solid var(--bd);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--tx);
+        padding: 0 14px;
+        text-align: center;
+        direction: ltr;
+      }
+      .loginBox .btn {
+        height: 46px;
+      }
+      .loginError {
+        min-height: 20px;
+        color: var(--dan);
+        font-size: 13px;
+      }
+      .homeGrid {
+        width: min(760px, 100%);
+        margin-top: 0;
+        text-align: center;
+      }
+      .homeGrid h2 {
+        margin: 0 0 18px;
+        font-size: 24px;
+        text-align: center;
+      }
+      .menuCard {
+        width: 100%;
+        min-height: 150px;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--tx);
+        cursor: pointer;
+        padding: 24px;
+        text-align: right;
+        box-shadow: 0 10px 30px rgba(24, 34, 47, 0.08);
+      }
+      .menuCard:hover {
+        border-color: var(--pri);
+        background: var(--hd);
+      }
+      .menuCard strong {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .menuCard span {
+        color: var(--mut);
+      }
       .w {
         flex: 1;
         min-width: 0;
       }
       #sb {
         flex: none;
+        display: flex;
+        flex-direction: column;
         width: 240px;
         position: sticky;
         top: 0;
@@ -152,14 +254,19 @@
         border-bottom: 1px solid var(--bd);
         margin-bottom: 10px;
       }
-      .sbt {
-        font-size: 18px;
-        font-weight: 700;
-      }
       .sbs {
         color: var(--mut);
         font-size: 12px;
         margin-top: 2px;
+      }
+      .sbft {
+        margin-top: auto;
+        padding: 14px 10px 2px;
+        border-top: 1px solid var(--bd);
+        color: var(--mut);
+        font-size: 12px;
+        text-align: center;
+        direction: ltr;
       }
       .gh {
         display: flex;
@@ -235,6 +342,21 @@
         line-height: 1;
       }
       #mb:hover {
+        background: var(--hd);
+      }
+      #logoutBtn {
+        position: absolute;
+        inset-inline-end: 0;
+        top: 2px;
+        min-height: 42px;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--dan);
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #logoutBtn:hover {
         background: var(--hd);
       }
       #crumb {
@@ -595,12 +717,42 @@
     </style>
   </head>
   <body>
-    <div id="app">
+    <div id="loginScreen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="loginBox">
+        <img class="logo" src="logo-192.png" alt="لوگوی ایزی پایپ" style="margin: 0 auto" />
+        <h1 id="loginTitle">قالب سازی ایزی پایپ</h1>
+        <p>برای ادامه، رمز ورود را وارد کنید.</p>
+        <form id="loginForm" autocomplete="on">
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            aria-label="رمز ورود"
+            placeholder="رمز ورود"
+          />
+          <button class="btn p" type="submit">ورود</button>
+          <div id="loginError" class="loginError" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+    <div id="app" hidden>
+      <section id="home" aria-label="صفحه اصلی">
+        <div class="homeGrid">
+          <h2>قالب سازی</h2>
+          <button id="openCoding" class="menuCard" type="button">
+            <strong>کدگذاری قالب و سنبه ماتریس</strong>
+            <span>ثبت و مدیریت کد قالب‌ها، سنبه‌ها و ماتریس‌ها</span>
+          </button>
+        </div>
+      </section>
       <aside id="sb" aria-label="منو"></aside>
       <div id="ov"></div>
       <div class="w">
         <header>
           <button id="mb" aria-label="منو">☰</button>
+          <button id="logoutBtn" class="btn" type="button">خروج</button>
           <div>
             <h1>قالب سازی ایزی پایپ</h1>
             <div class="sub">کدگذاری قالب و سنبه ماتریس</div>
@@ -6734,8 +6886,7 @@
         sb.innerHTML = "";
         const hd = el("div", "sbh");
         hd.append(
-          el("div", "sbt", "ایزی پایپ"),
-          el("div", "sbs", "کدگذاری قالب و سنبه ماتریس"),
+          el("div", "sbs", "Menu"),
         );
         sb.append(hd);
         D.files.forEach((f, i) => {
@@ -6769,6 +6920,12 @@
           g.append(h, gb);
           sb.append(g);
         });
+        const ft = el("div", "sbft");
+        ft.append(
+          el("div", "", "Designed & Developed by"),
+          el("div", "", "Omid Marddel"),
+        );
+        sb.append(ft);
       }
       function render() {
         const F = D.files[S.f],
@@ -7401,8 +7558,48 @@
       addEventListener("keydown", (e) => {
         if (e.key === "Escape") document.body.classList.remove("sbo");
       });
-      render();
-      restore().then(scrollToLastRow);
+
+      const LOGIN_PASSWORD = "1371";
+      const loginScreen = $("#loginScreen");
+      const loginForm = $("#loginForm");
+      const loginPassword = $("#loginPassword");
+      const loginError = $("#loginError");
+
+      function unlockApp() {
+        loginScreen.hidden = true;
+        $("#app").hidden = false;
+        $("#app").classList.add("home");
+      }
+
+      loginForm.onsubmit = (e) => {
+        e.preventDefault();
+        if (loginPassword.value === LOGIN_PASSWORD) {
+          loginError.textContent = "";
+          unlockApp();
+          loginPassword.value = "";
+          return;
+        }
+        loginError.textContent = "رمز ورود اشتباه است.";
+        loginPassword.select();
+      };
+
+      $("#logoutBtn").onclick = () => {
+        document.body.classList.remove("sbo");
+        loginPassword.value = "";
+        loginError.textContent = "";
+        $("#app").hidden = true;
+        $("#app").classList.remove("home");
+        loginScreen.hidden = false;
+        loginPassword.focus();
+      };
+
+      $("#openCoding").onclick = () => {
+        $("#app").classList.remove("home");
+        render();
+        restore().then(scrollToLastRow);
+      };
+
+      loginPassword.focus();
     </script>
   </body>
 </html>
