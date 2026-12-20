@@ -151,7 +151,11 @@
         place-items: center;
         padding: 24px;
         background:
-          radial-gradient(circle at 20% 20%, rgba(10, 100, 214, 0.12), transparent 28%),
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(10, 100, 214, 0.12),
+            transparent 28%
+          ),
           var(--bg);
       }
       #loginScreen[hidden] {
@@ -717,9 +721,19 @@
     </style>
   </head>
   <body>
-    <div id="loginScreen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div
+      id="loginScreen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
       <div class="loginBox">
-        <img class="logo" src="logo-192.png" alt="لوگوی ایزی پایپ" style="margin: 0 auto" />
+        <img
+          class="logo"
+          src="logo-192.png"
+          alt="لوگوی ایزی پایپ"
+          style="margin: 0 auto"
+        />
         <h1 id="loginTitle">قالب سازی ایزی پایپ</h1>
         <p>برای ادامه، رمز ورود را وارد کنید.</p>
         <form id="loginForm" autocomplete="on">
@@ -6885,9 +6899,7 @@
         const sb = $("#sb");
         sb.innerHTML = "";
         const hd = el("div", "sbh");
-        hd.append(
-          el("div", "sbs", "Menu"),
-        );
+        hd.append(el("div", "sbs", "Menu"));
         sb.append(hd);
         D.files.forEach((f, i) => {
           if (OPN[i] === undefined) OPN[i] = i === S.f;
